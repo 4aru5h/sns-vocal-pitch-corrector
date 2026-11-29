@@ -4,6 +4,8 @@ A digital vocal pitch correction system implemented entirely in base MATLAB with
 
 I built every stage of the DSP chain from first principles for my university Signals and Systems coursework: input conditioning, spectral noise reduction, zero-phase filtering, YIN pitch detection, MIDI scale quantization, retune trajectory smoothing, and TD-PSOLA resynthesis.
 
+![Vocal Auto-Tune MATLAB GUI](docs/gui-preview.jpg)
+
 ---
 
 ## Running the Project
@@ -41,9 +43,10 @@ The signal chain (`src/pc_process.m`) runs across 9 sequential stages:
 
 ## Theory and Benchmarks
 
-Full mathematical derivations (Wiener filter, Bilinear Transform, YIN, TD-PSOLA) and test results are documented in:
+Full mathematical derivations (Wiener filter, Bilinear Transform, YIN, TD-PSOLA), engineering trade-offs, and test results are documented in:
 
 - [docs/theory.md](docs/theory.md)
+- [docs/technical-decisions.md](docs/technical-decisions.md)
 
 On the 4-note detuned vocal demo, the pipeline reduces mean pitch error from **29.23 cents down to 2.50 cents** (91.4% error reduction) and processes 10 seconds of audio in 1.4 seconds (>7x faster than real-time).
 
